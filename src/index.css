@@ -1,0 +1,39 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html { scroll-behavior: smooth; }
+  body { @apply bg-cream font-sans text-espresso antialiased; }
+  h1, h2, h3, h4 { @apply font-display text-espresso; letter-spacing: -0.01em; }
+  a, button, input, select, textarea, summary { @apply focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sage focus-visible:ring-offset-2 focus-visible:ring-offset-cream; }
+  .on-white a, .on-white button, .on-white input, .on-white select, .on-white textarea { @apply focus-visible:ring-offset-white; }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    * { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+  }
+}
+
+@layer components {
+  .container-x { @apply mx-auto w-full max-w-6xl px-5 sm:px-8; }
+  .section { @apply py-16 md:py-24; }
+  .section-linen { @apply bg-linen/60 border-y border-espresso/10; }
+  .h-page { @apply text-4xl font-medium leading-tight sm:text-5xl; }
+  .h-section { @apply text-3xl font-medium leading-tight sm:text-4xl; }
+  .lead { @apply text-lg leading-relaxed text-espresso/80; }
+
+  .btn { @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-base font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-60; }
+  .btn-primary { @apply bg-sage text-white hover:bg-sage-dark; }
+  .btn-outline { @apply border border-sage text-sage-dark hover:bg-sage hover:text-white; }
+  .btn-light { @apply bg-white text-espresso border border-espresso/10 hover:bg-linen; }
+
+  .card { @apply rounded-2xl border border-espresso/10 bg-linen shadow-soft; }
+  .card-white { @apply rounded-2xl border border-espresso/10 bg-white shadow-soft; }
+  .badge { @apply inline-flex items-center rounded-full bg-terracotta px-3.5 py-1 text-sm font-semibold text-espresso; }
+  .link { @apply font-medium text-sage underline decoration-sage/40 underline-offset-4 hover:text-sage-dark hover:decoration-sage-dark; }
+
+  .label { @apply mb-1.5 block text-sm font-semibold text-espresso; }
+  .input { @apply w-full rounded-xl border border-espresso/20 bg-white px-4 py-3 text-base text-espresso placeholder:text-espresso/45; }
+  .input-error { @apply border-red-700; }
+  .error-text { @apply mt-1.5 text-sm font-medium text-red-700; }
+}
